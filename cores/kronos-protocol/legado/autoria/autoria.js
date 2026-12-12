@@ -1,3 +1,4 @@
+const esc = (s) => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
 ================================================================
   5 1                                         4 9
   KRONOS - ARKHE-ZERO
@@ -679,7 +680,7 @@ if (form) {
         '<strong>✓ Declaración firmada.</strong> Descarga Black Card .html, .json o .md.';
     } catch (err) {
       feedback.className = 'feedback error';
-      feedback.innerHTML = '<strong>✗ Error:</strong> ' + err.message;
+      feedback.innerHTML = '<strong>✗ Error:</strong> ' + esc(err.message);
       console.error(err);
     } finally {
       btn.disabled = false;
@@ -697,7 +698,7 @@ if (descargar) {
       descargarHTML(certificadoActual);
     } catch (err) {
       feedback.className = 'feedback error';
-      feedback.innerHTML = '<strong>✗ Error HTML:</strong> ' + err.message;
+      feedback.innerHTML = '<strong>✗ Error HTML:</strong> ' + esc(err.message);
     }
   });
 }
@@ -709,7 +710,7 @@ if (descargarJSONBtn) {
       descargarJSON(certificadoActual);
     } catch (err) {
       feedback.className = 'feedback error';
-      feedback.innerHTML = '<strong>✗ Error JSON:</strong> ' + err.message;
+      feedback.innerHTML = '<strong>✗ Error JSON:</strong> ' + esc(err.message);
     }
   });
 }
@@ -721,7 +722,7 @@ if (descargarMDBtn) {
       descargarMD(certificadoActual);
     } catch (err) {
       feedback.className = 'feedback error';
-      feedback.innerHTML = '<strong>✗ Error MD:</strong> ' + err.message;
+      feedback.innerHTML = '<strong>✗ Error MD:</strong> ' + esc(err.message);
     }
   });
 }

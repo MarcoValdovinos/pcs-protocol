@@ -1,3 +1,4 @@
+const esc = (s) => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
 ================================================================
   5 1                                         4 9
   KRONOS - ARKHE-ZERO
@@ -90,7 +91,7 @@
             if (res && res.ok) Kronos.toast(msgOk || 'Descargado', 'ok');
           } catch (err) {
             console.error(err);
-            Kronos.toast('Error: ' + err.message, 'error');
+            Kronos.toast('Error: ' + esc(err.message), 'error');
           } finally {
             b.disabled = false;
             b.textContent = o;
@@ -143,7 +144,7 @@
       console.error(err);
       result.hidden = false;
       result.className = 'result result--error';
-      result.innerHTML = `<h3 class="result__title">✗ Error al registrar</h3><p>${err.message}</p>`;
+      result.innerHTML = `<h3 class="result__title">✗ Error al registrar</h3><p>${esc(err.message)}</p>`;
     } finally {
       btn.disabled = false;
       btn.textContent = orig;

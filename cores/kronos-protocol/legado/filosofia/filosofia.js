@@ -1,3 +1,4 @@
+const esc = (s) => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
 ================================================================
   5 1                                         4 9
   KRONOS - ARKHE-ZERO
@@ -640,7 +641,7 @@ if (form) {
         '<strong>✓ Postura firmada.</strong> Descarga el certificado Black Card + JSON. Al recargar, la página se limpiará.';
     } catch (err) {
       feedback.className = 'feedback error';
-      feedback.innerHTML = '<strong>✗ Error:</strong> ' + err.message;
+      feedback.innerHTML = '<strong>✗ Error:</strong> ' + esc(err.message);
       console.error(err);
     } finally {
       btn.disabled = false;
@@ -659,7 +660,7 @@ if (descargar) {
     } catch (err) {
       console.error('[filosofía] error al descargar:', err);
       feedback.className = 'feedback error';
-      feedback.innerHTML = '<strong>✗ Error al descargar:</strong> ' + err.message;
+      feedback.innerHTML = '<strong>✗ Error al descargar:</strong> ' + esc(err.message);
     }
   });
 }
